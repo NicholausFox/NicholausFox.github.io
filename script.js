@@ -8,7 +8,7 @@ btn.addEventListener("click", function () {
 
   // TODO: Get your own API key here: https://makersuite.google.com/app/apikey
   fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AQ.Ab8RN6KCdLE2T_CpjA7-b-BsEWZrMSg9tTmuZXxi5_r1y2DoxA",
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=AQ.Ab8RN6L5GgassTT7w15zF04Y75hVJgNTlOGA3DURZT_F7n0q9A",
     {
       method: "POST",
       headers: {
