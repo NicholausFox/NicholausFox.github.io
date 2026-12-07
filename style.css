@@ -1,4 +1,4 @@
-/* Makes padding and borders count inside an element's width,
+/* Makes padding and borders count inside an element's width, 
    so nothing sticks out past the edge of small screens */
 * {
 	box-sizing: border-box;
