@@ -1,98 +1,126 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>ContactUs</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Contact Us</title>
 	<link rel="stylesheet" href="style.css">
 </head>
 
-<header class="site-header">
- 
-  	<nav class="nav-links">
-		<a href="index.html">HOME</a> 
-		<a href="index.html#aboutMe">ABOUT ME</a> 
-		<a href="multimedia.html">MULTIMEDIA</a> 
-		<a href="howTo.html">HOW-TO</a> 
-		<a href="contact.html">CONTACT US</a> 
-		<a href="orderForm.html">ORDER TREATS</a>
-
-</nav>
-</header>
-
-
 <body>
 
-<h1> Contact Us </h1> 
+<header class="site-header">
+	<nav class="nav-links">
+		<a href="index.html">HOME</a>
+		<a href="index.html#aboutMe">ABOUT ME</a>
+		<a href="multimedia.html">MULTIMEDIA</a>
+		<a href="howTo.html">HOW-TO</a>
+		<a href="contact.html">CONTACT US</a>
+		<a href="orderForm.html">ORDER TREATS</a>
+	</nav>
+</header>
+
+<h1>Contact Us</h1>
 <hr />
 
-<div id="secondP">
+<div class="secondP">
 
-<form action="contact.php" method="POST">
+<form id="contactForm">
 
 	<fieldset>
 		<legend>Your information</legend>
 		<ul>
 			<li><label>First Name: <input type="text" name="firstName"></label></li>
 			<li><label>Last Name: <input type="text" name="lastName"></label></li>
-			<li><label>Email: <input type="text" name="email"></label></li>
-			<li><label>Phone Number: <input type="test" name="phoneNumber"></label></li>
+			<li><label>Email: <input type="email" name="email"></label></li>
+			<li><label>Phone Number: <input type="tel" name="phoneNumber"></label></li>
 		</ul>
 	</fieldset>
 
+	<fieldset>
+		<legend>What is your age?</legend>
+		<ol>
+			<li><label><input type="radio" name="age" value="21orUnder"> 21 or under</label></li>
+			<li><label><input type="radio" name="age" value="22-30"> 22 to 30</label></li>
+			<li><label><input type="radio" name="age" value="31-40"> 31 to 40</label></li>
+			<li><label><input type="radio" name="age" value="41-50"> 41 to 50</label></li>
+			<li><label><input type="radio" name="age" value="51-60"> 51 to 60</label></li>
+			<li><label><input type="radio" name="age" value="61orMore"> 61 or more</label></li>
+			<li><label><input type="radio" name="age" value="unspecified" checked> Mind your own business</label></li>
+		</ol>
+	</fieldset>
 
-	<p>What is your age?</p>
-	<ol>
-		<li><input type="radio" name="age" value="21orUnder"> 21 or under </li>
-		<li><input type="radio" name="agt" value="22-30"> 22 to 30 </li>
-		<li><input type="radio" name="agt" value="31-40"> 31 to 40 </li>
-		<li><input type="radio" name="agt" value="41-50"> 41 to 50 </li>
-		<li><input type="radio" name="agt" value="51-60"> 51 to 60 </li>
-		<li><input type="radio" name="agt" value="61orMore"> 61 or more </li>
-		<li><input type="radio" name="agt" value="unspecified" checked> 
-			Mind your own business </li>
-	</ol>
-
-	<p>Why are you contacting us?
-  		<select id="contactReason" name="contactReason">
-    		<option value="Select a Reason" selected>default</option>
-    		<option value="Adoption">Adoption</option>
-    		<option value="Donation">Donation</option>
-    		<option value="Just to Chat">Just to Chat</option>
-  	</select>
+	<p><label for="contactReason">Why are you contacting us?</label>
+		<select id="contactReason" name="contactReason">
+			<option value="" selected>Select a reason</option>
+			<option value="Adoption">Adoption</option>
+			<option value="Donation">Donation</option>
+			<option value="Just to Chat">Just to Chat</option>
+		</select>
 	</p>
 
-	<div id="adoptionQuestions" style="display: none;">
-  	<p>What type of animal are you interested in adopting?</p>
-  	<ul>
-    		<li><input type="checkbox" name="favAnimal" value="dog"> Dog</li>
-    		<li><input type="checkbox" name="favAnimal" value="cat"> Cat</li>
-    		<li><input type="checkbox" name="favAnimal" value="bird"> Bird</li>
-    		<li><input type="checkbox" name="favAnimal" value="fish"> Fish</li>
-    		<li><input type="checkbox" name="favAnimal" value="turtle"> Turtle</li>
-  	</ul>
-	</div>
+	<fieldset id="adoptionQuestions" style="display: none;">
+		<legend>What type of animal are you interested in adopting?</legend>
+		<ul>
+			<li><label><input type="checkbox" name="favAnimal" value="dog"> Dog</label></li>
+			<li><label><input type="checkbox" name="favAnimal" value="cat"> Cat</label></li>
+			<li><label><input type="checkbox" name="favAnimal" value="bird"> Bird</label></li>
+			<li><label><input type="checkbox" name="favAnimal" value="fish"> Fish</label></li>
+			<li><label><input type="checkbox" name="favAnimal" value="turtle"> Turtle</label></li>
+		</ul>
+	</fieldset>
 
-<script>
-  	const reasonSelect = document.getElementById("contactReason");
-  	const adoptionDiv = document.getElementById("adoptionQuestions");
+	<p><label>Required response by:
+		<input type="date" name="responseBy"></label></p>
 
-  	reasonSelect.addEventListener("change", function() {
-    	if (reasonSelect.value === "Adoption") {
-      		adoptionDiv.style.display = "block"; // Show
-    	} else {
-      		adoptionDiv.style.display = "none";  // Hide
-    	}
-  	});
-</script>
+	<input type="submit" class="order-button">
+	<input type="reset" class="order-button" value="Clear Form">
 
-	<p>Required response by:
-	<input type="date" name="responeBy"> </p>
-
-	<input type="submit">
-	<input type="reset" value="Clear Form">
+	<!-- Thank-you message appears here after Submit. aria-live lets screen readers announce it. -->
+	<p id="thankYou" aria-live="polite"></p>
 
 </form>
 
 </div>
+
+<script>
+	const reasonSelect = document.getElementById("contactReason");
+	const adoptionDiv = document.getElementById("adoptionQuestions");
+
+	// Show the adoption questions only when "Adoption" is picked
+	reasonSelect.addEventListener("change", function () {
+		if (reasonSelect.value === "Adoption") {
+			adoptionDiv.style.display = "block";
+		} else {
+			adoptionDiv.style.display = "none";
+		}
+	});
+
+	// Show a thank-you message instead of sending the form anywhere
+	const contactForm = document.getElementById("contactForm");
+	const thankYou = document.getElementById("thankYou");
+
+	contactForm.addEventListener("submit", function (event) {
+		event.preventDefault();
+		const firstName = contactForm.firstName.value.trim();
+
+		// Clear the form first, then show the message
+		contactForm.reset();
+		adoptionDiv.style.display = "none";
+
+		if (firstName === "") {
+			thankYou.textContent = "Thank you for contacting OnlyStrays! We'll be in touch soon.";
+		} else {
+			thankYou.textContent = "Thank you, " + firstName + "! We'll be in touch soon.";
+		}
+	});
+
+	// Clear the message when the form is cleared
+	contactForm.addEventListener("reset", function () {
+		thankYou.textContent = "";
+	});
+</script>
+
 </body>
 </html>
