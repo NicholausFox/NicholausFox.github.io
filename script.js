@@ -1,20 +1,19 @@
-const WORKER_URL = "https://strays-ai.lxechols.workers.dev";
-
+const WORKER_URL = "https://[YOUR-WORKER-NAME].[YOUR-ACCOUNT].workers.dev";
+ 
 const userInput = document.getElementById("user-input");
 const btn = document.getElementById("btn");
 const result = document.getElementById("result");
-
-// When a user clicks the button we send the question to our Worker
+ 
 btn.addEventListener("click", function () {
   const val = userInput.value;
-
+ 
   if (val.trim() === "") {
     result.innerHTML += "<p>Please type a question first.</p>";
     return;
   }
-
+ 
   result.innerHTML += "<p>Thinking...</p>";
-
+ 
   fetch(WORKER_URL, {
     method: "POST",
     headers: {
@@ -34,3 +33,4 @@ btn.addEventListener("click", function () {
       result.innerHTML += "<p>Something went wrong: " + error.message + "</p>";
     });
 });
+ 
