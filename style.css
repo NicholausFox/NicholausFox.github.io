@@ -1,133 +1,126 @@
-.site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background-color: #ffffff;
-  border-bottom: 1px solid #eaeaea;
+/* Makes padding and borders count inside an element's width,
+   so nothing sticks out past the edge of small screens */
+* {
+	box-sizing: border-box;
 }
 
+body {
+	margin: 0 auto;
+	padding: 0 10px;
+	max-width: 1400px;
+}
+
+.site-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1rem 2rem;
+	background-color: #ffffff;
+	border-bottom: 1px solid #eaeaea;
+}
 
 .nav-links {
-  display: flex;
-  gap: 1.5rem; 
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
 }
-
 
 .nav-links a {
-  text-decoration: none; 
-  color: #555555;
-  font-weight: 500;
-  font-size: 1rem;
-  transition: color 0.2s ease; 
+	text-decoration: none;
+	color: #555555;
+	font-weight: 500;
+	font-size: 1rem;
+	transition: color 0.2s ease;
 }
-
 
 .nav-links a:hover,
 .nav-links a:focus {
-  color: #0066cc;
+	color: #0066cc;
 }
-
 
 .nav-links a:active {
-  color: #004499;
+	color: #004499;
 }
 
-
 h1 {
-
-	color: #526B55  ;
-	text-align: center; 
+	color: #526B55;
+	text-align: center;
 	font-size: 60px;
 	font-family: Helvetica;
-
 }
 
 h2 {
-
-	color: #526B55  ;
-	text-align: center; 
+	color: #526B55;
+	text-align: center;
 	font-size: 35px;
 	font-family: Helvetica;
-
 }
 
 h3 {
-
-
 	font-size: 30px;
 	font-family: Helvetica;
-
 }
 
-
-#intro {
-	color: #AC9362; 
+/* Big beige intro box at the top of a page */
+.intro {
+	color: #AC9362;
 	background-color: #F5F0E6;
 	font-size: 200%;
 	border: solid black;
 	padding: 20px;
-	
+	display: flow-root; /* keeps floated photos inside the box */
 }
 
-#secondP {
+/* Regular beige content box */
+.secondP {
 	font-family: Verdana;
 	background-color: #F5F0E6;
 	border: solid black;
 	font-size: 150%;
 	padding: 20px;
 	color: #AC9362;
-
+	display: flow-root; /* keeps floated photos inside the box */
 }
 
-#listLeft {
-	text-align: right; 
-	background-color: #AC9362;
-	border: solid black;
-	font-size: 121%;
-	padding: 20px;
-	color: #F5F0E6;	
-
-img {
-	float: left;
-	padding: 20px;
-	width: 100%;   
-  	max-width: 200px;  
-  	height: auto; 
-}
-
-}
-
-#listRight {
-	text-align: left; 
-	background-color: #F5F0E6;
-	border: solid black;
-	font-size: 115%;
-	padding: 20px;
-	color: #AC9362;
-
-img {
+/* Photos inside content boxes sit on the right with text wrapping around them */
+.intro img,
+.secondP img {
 	float: right;
 	padding: 20px;
-	width: 100%;   
-  	max-width: 200px;  
-  	height: auto; 
-}
-	
-	
+	width: 100%;
+	max-width: 450px;
+	height: auto;
 }
 
-img {
-	float: right;
-	padding: 20px;
-	width: 100%;   
-  	max-width: 450px;  
-  	height: auto; 
+/* Videos and audio players shrink to fit the screen */
+.video {
+	width: 100%;
+	max-width: 560px;
+	aspect-ratio: 16 / 9;
+	border: 2px solid black;
 }
- 
- 
+
+audio {
+	max-width: 100%;
+}
+
+/* Contact form */
+fieldset {
+	margin-bottom: 15px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+	max-width: 100%;
+	font-size: 1rem;
+	padding: 4px;
+}
+
+
 /* ===== Order Form Page ===== */
- 
+
 /* Flexbox grid of animal cards. They wrap onto new rows on smaller screens. */
 .animal-grid {
 	display: flex;
@@ -136,7 +129,7 @@ img {
 	gap: 20px;
 	padding: 20px;
 }
- 
+
 .animal-card {
 	flex: 1 1 200px;
 	max-width: 250px;
@@ -148,13 +141,13 @@ img {
 	font-family: Verdana;
 	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
- 
+
 /* Card lifts up when you hover over it */
 .animal-card:hover {
 	transform: translateY(-5px);
 	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
- 
+
 .animal-card img {
 	float: none;
 	padding: 0;
@@ -164,13 +157,13 @@ img {
 	object-fit: cover;
 	border: 2px solid #526B55;
 }
- 
+
 .animal-card h3 {
 	color: #526B55;
 	font-size: 24px;
 	margin: 10px 0;
 }
- 
+
 .treat-select {
 	font-size: 1rem;
 	padding: 5px 10px;
@@ -178,12 +171,12 @@ img {
 	background-color: #ffffff;
 	transition: border-color 0.2s ease;
 }
- 
+
 .treat-select:focus {
 	border-color: #526B55;
 	outline: 2px solid #526B55;
 }
- 
+
 /* Order summary box */
 #orderSummary {
 	max-width: 500px;
@@ -196,27 +189,27 @@ img {
 	font-size: 120%;
 	text-align: center;
 }
- 
+
 #orderSummary h2 {
 	color: #F5F0E6;
 }
- 
+
 .total-line {
 	font-weight: bold;
 	font-size: 130%;
 }
- 
+
 /* Summary flashes when the price changes */
 .flash {
 	animation: flash 0.5s ease;
 }
- 
+
 @keyframes flash {
 	0%   { transform: scale(1); }
 	50%  { transform: scale(1.03); background-color: #526B55; }
 	100% { transform: scale(1); }
 }
- 
+
 .order-button {
 	font-size: 1rem;
 	padding: 10px 20px;
@@ -227,37 +220,17 @@ img {
 	cursor: pointer;
 	transition: background-color 0.2s ease, transform 0.2s ease;
 }
- 
+
 .order-button:hover,
 .order-button:focus {
 	background-color: #3d5040;
 	transform: scale(1.05);
 }
- 
-/* Small screens */
-@media (max-width: 600px) {
-	h1 {
-		font-size: 40px;
-	}
- 
-	.site-header {
-		padding: 1rem;
-	}
- 
-	.nav-links {
-		flex-wrap: wrap;
-		gap: 0.75rem;
-	}
- 
-	.animal-card {
-		max-width: 100%;
-	}
-}
- 
- 
+
+
 /* ===== How-To Page ===== */
 /* Uses the same look as the order form cards and summary box */
- 
+
 .card-grid {
 	display: flex;
 	flex-wrap: wrap;
@@ -265,7 +238,7 @@ img {
 	gap: 20px;
 	padding: 20px;
 }
- 
+
 .card {
 	flex: 1 1 280px;
 	max-width: 350px;
@@ -277,13 +250,13 @@ img {
 	font-family: Verdana;
 	transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
- 
+
 /* Card lifts up when you hover over it */
 .card:hover {
 	transform: translateY(-5px);
 	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
- 
+
 .card img {
 	float: none;
 	padding: 0;
@@ -293,13 +266,13 @@ img {
 	object-fit: cover;
 	border: 2px solid #526B55;
 }
- 
+
 .card h3 {
 	color: #526B55;
 	font-size: 22px;
 	margin: 10px 0;
 }
- 
+
 /* Tan box like the order summary */
 .summary-box {
 	max-width: 700px;
@@ -312,15 +285,7 @@ img {
 	font-size: 120%;
 	text-align: center;
 }
- 
-/* Video shrinks to fit small screens */
-.video {
-	width: 100%;
-	max-width: 560px;
-	aspect-ratio: 16 / 9;
-	border: 2px solid black;
-}
- 
+
 .ai-input {
 	width: 90%;
 	height: 80px;
@@ -330,13 +295,13 @@ img {
 	border: 2px solid #526B55;
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
- 
+
 .ai-input:focus {
 	border-color: #F5F0E6;
 	box-shadow: 0 0 8px #F5F0E6;
 	outline: none;
 }
- 
+
 /* Each new AI answer fades in */
 #result p {
 	background-color: #F5F0E6;
@@ -345,9 +310,68 @@ img {
 	text-align: left;
 	animation: fadeIn 0.5s ease;
 }
- 
+
 @keyframes fadeIn {
 	from { opacity: 0; transform: translateY(10px); }
 	to   { opacity: 1; transform: translateY(0); }
 }
- 
+
+
+/* ===== Small screens (phones) ===== */
+@media (max-width: 600px) {
+	h1 {
+		font-size: 36px;
+	}
+
+	h2 {
+		font-size: 26px;
+	}
+
+	.site-header {
+		padding: 1rem 0;
+		justify-content: center;
+	}
+
+	.nav-links {
+		justify-content: center;
+		gap: 0.75rem 1rem;
+	}
+
+	.intro {
+		font-size: 130%;
+	}
+
+	.secondP,
+	#orderSummary,
+	.summary-box {
+		font-size: 110%;
+		padding: 15px;
+	}
+
+	/* Photos stop floating and sit above the text */
+	.intro img,
+	.secondP img {
+		float: none;
+		display: block;
+		margin: 0 auto;
+		padding: 0 0 15px 0;
+	}
+
+	.animal-card,
+	.card {
+		max-width: 100%;
+	}
+}
+
+
+/* ===== Contact Page ===== */
+
+/* Thank-you message fades in after Submit */
+#thankYou:not(:empty) {
+	background-color: #526B55;
+	color: #F5F0E6;
+	padding: 15px;
+	border: solid black;
+	text-align: center;
+	animation: fadeIn 0.5s ease;
+}
