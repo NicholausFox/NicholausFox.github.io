@@ -1,4 +1,4 @@
-const WORKER_URL = "https://[YOUR-WORKER-NAME].[YOUR-ACCOUNT].workers.dev";
+const WORKER_URL = "https://strays-ai.lxechols.workers.dev";
  
 const userInput = document.getElementById("user-input");
 const btn = document.getElementById("btn");
