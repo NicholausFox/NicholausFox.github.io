@@ -1,129 +1,111 @@
 <!DOCTYPE html>
-<html>
- 
+<html lang="en">
+
 <head>
-    	<title>HowTo</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>How-To</title>
 	<link rel="stylesheet" href="style.css">
 	<script src="script.js" defer></script>
- 
 </head>
- 
-<header class="site-header">
- 
-  	<nav class="nav-links">
-		<a href="index.html">HOME</a> 
-		<a href="index.html#aboutMe">ABOUT ME</a> 
-		<a href="multimedia.html">MULTIMEDIA</a> 
-		<a href="howTo.html">HOW-TO</a> 
-		<a href="contact.html">CONTACT US</a>
-		<a href="order.html">ORDER TREATS</a> 
- 
-</nav>
-</header>
- 
- 
+
 <body>
- 
- 
+
+<header class="site-header">
+	<nav class="nav-links">
+		<a href="index.html">HOME</a>
+		<a href="index.html#aboutMe">ABOUT ME</a>
+		<a href="multimedia.html">MULTIMEDIA</a>
+		<a href="howTo.html">HOW-TO</a>
+		<a href="contact.html">CONTACT US</a>
+		<a href="orderForm.html">ORDER TREATS</a>
+	</nav>
+</header>
+
 <section>
-	
-	<h1> <bold> How-To Wash Your Dog </h1> </bold>
-	
+	<h1>How-To Wash Your Dog</h1>
+
 	<div id="intro">
-	<p> On this page you will find step-by-step instructions on how to wash your new dog. </p> 
-	
+		<p>On this page you will find step-by-step instructions on how to wash your new dog.</p>
 	</div>
-	
 </section>
- 
+
 <section>
 	<hr />
-	<h2> <bold> Dog Washing Instructions </h2> </bold> 
-	
+	<h2>Dog Washing Instructions</h2>
+
 	<div id="secondP">
-	<p> Follow these steps to keep your new dog feeling fresh and happy!
-	</p> 
- 
-	<div id="listLeft">
-	<img src="images/brush.jpg"/>
-	<h3> Step 1: Brush Your Dog </h3>
-	<p> Gently brush your dog's fur to remove loose hair, dirt, and tangles. </p>
+		<p>Follow these steps to keep your new dog feeling fresh and happy!</p>
 	</div>
- 
-	<div id="listRight">
-	<img src="images/wet.jpg" />
-	<h3> Step 2: Wet Your Dog </h3>
-	<p> Use warm water to gently wet your dog's hair. </p>
+
+	<!-- Same Flexbox grid and cards as the order form -->
+	<div class="card-grid">
+
+		<div class="card">
+			<img src="images/brush.jpg" alt="Brushing a dog's fur">
+			<h3>Step 1: Brush Your Dog</h3>
+			<p>Gently brush your dog's fur to remove loose hair, dirt, and tangles.</p>
+		</div>
+
+		<div class="card">
+			<img src="images/wet.jpg" alt="Wetting a dog with warm water">
+			<h3>Step 2: Wet Your Dog</h3>
+			<p>Use warm water to gently wet your dog's hair.</p>
+		</div>
+
+		<div class="card">
+			<img src="images/shampoo.jpg" alt="Massaging shampoo into a dog's fur">
+			<h3>Step 3: Apply Shampoo</h3>
+			<p>Gently massage shampoo into your dog's hair.</p>
+		</div>
+
+		<div class="card">
+			<img src="images/rinse.jpg" alt="Rinsing a dog with clean water">
+			<h3>Step 4: Rinse Your Dog</h3>
+			<p>Rinse your dog's hair with clean warm water.</p>
+		</div>
+
+		<div class="card">
+			<img src="images/dry.jpg" alt="Drying a dog with a towel">
+			<h3>Step 5: Dry Your Dog</h3>
+			<p>Use a towel to thoroughly dry your dog's hair.</p>
+		</div>
+
+		<div class="card">
+			<img src="images/treat.jpg" alt="Giving a dog a treat">
+			<h3>Step 6: Give Your Dog A Treat</h3>
+			<p>Treat your dog for being good in the bath.</p>
+		</div>
+
 	</div>
- 
-	<div id="listLeft">
-	<img src="images/shampoo.jpg" />
-	<h3> Step 3: Apply Shampoo </h3>
-	<p> Gently massage shampoo into your dog's hair. </p>
-	</div>
- 
-	<div id="listRight">
-	<img src="images/rinse.jpg"/>
-	<h3> Step 4: Rinse Your Dog </h3>
-	<p> Rinse your dog's hair with clean warm water. </p>
-	</div>
- 
- 
-	<div id="listLeft">
-	<img src="images/dry.jpg"/>
-	<h3> Step 5: Dry Your Dog </h3>
-	<p> Use a towel to throughly dry your dog's hair. </p>
-	</div>
- 
-	<div id="listRight">
-	<img src="images/treat.jpg"/>
-	<h3> Step 6: Give Your Dog A Treat </h3>
-	<p> Treat your dog for being good in the bath. </p>
-	</div>
- 
- 
-	</div>
- 
 </section>
- 
+
 <section>
-	<hr />	
-	<h2> <bold> Video Tutorial </h2> </bold> 
-	
-	<div id="secondP">
-	<p> Please view this video for more information on how to wash your dog.
-	</p>
-	<iframe width="560" height="315" src="https://www.youtube.com/embed/VYwYR8a2674?si=ldvEdysn1LvuZK76" 
-	title="YouTube video player" 
-	referrerPolicy="strict-origin-when-cross-origin" 
-	frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-	referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+	<hr />
+	<h2>Video Tutorial</h2>
+
+	<div class="summary-box">
+		<p>Please view this video for more information on how to wash your dog.</p>
+		<iframe class="video" src="https://www.youtube.com/embed/VYwYR8a2674?si=ldvEdysn1LvuZK76"
+			title="How to wash your dog video"
+			referrerpolicy="strict-origin-when-cross-origin"
+			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+			allowfullscreen></iframe>
 	</div>
 </section>
- 
- 
+
 <section>
-	<hr />	
-	<h2>AI Help</h2> 
-	
-	<div id="secondP">
-	<p> Do you need additional assistance? Ask AI for more tips!
-	</p>
-	<div class="container">
-  		<label for="user-input">Your question:</label>
-  		<textarea id="user-input" placeholder="What do you want to know?"></textarea>
-  		<button id="btn">Ask AI!</button>
-  		<div id="result"></div>
-	</div>
- 
-	
- 
- 
+	<hr />
+	<h2>AI Help</h2>
+
+	<div class="summary-box">
+		<p>Do you need additional assistance? Ask AI for more tips!</p>
+		<label for="user-input">Your question:</label><br>
+		<textarea id="user-input" class="ai-input" placeholder="What do you want to know?"></textarea><br>
+		<button id="btn" class="order-button">Ask AI!</button>
+		<div id="result"></div>
 	</div>
 </section>
- 
- 
- 
+
 </body>
 </html>
- 
