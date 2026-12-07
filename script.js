@@ -1,38 +1,36 @@
+const WORKER_URL = "https://strays-ai.lxechols.workers.dev";
+
 const userInput = document.getElementById("user-input");
 const btn = document.getElementById("btn");
 const result = document.getElementById("result");
 
-// When a user clicks the button we send our request to the Gemini API
+// When a user clicks the button we send the question to our Worker
 btn.addEventListener("click", function () {
   const val = userInput.value;
 
-  // TODO: Get your own API key here: https://makersuite.google.com/app/apikey
-  fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=AQ.Ab8RN6L5GgassTT7w15zF04Y75hVJgNTlOGA3DURZT_F7n0q9A",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [{
-              text: `
-Respond to the user query: ${val}
+  if (val.trim() === "") {
+    result.innerHTML += "<p>Please type a question first.</p>";
+    return;
+  }
 
-Do NOT use markdown format! Only respond in plain text with NO formatting.
-` }]
-          }
-        ]
-      })
-    }
-  )
+  result.innerHTML += "<p>Thinking...</p>";
+
+  fetch(WORKER_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ question: val })
+  })
     .then((res) => res.json())
     .then((data) => {
-      const response = data.candidates[0].content.parts[0].text;
-      console.log(response);
-      // Add this to our results div
-      result.innerHTML += `<p>${response}</p>`;
+      if (data.error) {
+        result.innerHTML += "<p>Error: " + data.error + "</p>";
+      } else {
+        result.innerHTML += "<p>" + data.answer + "</p>";
+      }
+    })
+    .catch((error) => {
+      result.innerHTML += "<p>Something went wrong: " + error.message + "</p>";
     });
 });
