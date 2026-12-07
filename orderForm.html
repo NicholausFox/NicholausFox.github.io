@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>OrderForm</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+
+<header class="site-header">
+ 
+  	<nav class="nav-links">
+		<a href="index.html">HOME</a> 
+		<a href="index.html#aboutMe">ABOUT ME</a> 
+		<a href="multimedia.html">MULTIMEDIA</a> 
+		<a href="howTo.html">HOW-TO</a> 
+		<a href="contact.html">CONTACT US</a> 
+		<a href="orderForm.html">ORDER TREATS</a>
+
+</nav>
+</header>
+
+<h1>Treat a Stray</h1>
+<hr />
+
+<div id="secondP">
+	<p>Want to help out? Buy a stray a treat! Each treat is $5. Buy more than 5 treats and get 15% off your order!</p>
+</div>
+
+<body>
+
+<form id="orderForm">
+
+	<div class="animal-grid">
+
+		<div class="animal-card">
+			<img src="images/ashley.jpg" alt="Ashley the cat">
+			<h3>Ashley</h3>
+			<label for="treat1">Treats:</label>
+			<select id="treat1" class="treat-select">
+				<option value="0">0</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+			</select>
+		</div>
+
+		<div class="animal-card">
+			<img src="images/bart.jpg" alt="Bart the dog">
+			<h3>Bart</h3>
+			<label for="treat2">Treats:</label>
+			<select id="treat2" class="treat-select">
+				<option value="0">0</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+			</select>
+		</div>
+
+		<div class="animal-card">
+			<img src="images/chas.jpg" alt="Chas the cat">
+			<h3>Chas</h3>
+			<label for="treat3">Treats:</label>
+			<select id="treat3" class="treat-select">
+				<option value="0">0</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+			</select>
+		</div>
+
+		<div class="animal-card">
+			<img src="images/claire.jpg" alt="Claire the cat">
+			<h3>Claire</h3>
+			<label for="treat4">Treats:</label>
+			<select id="treat4" class="treat-select">
+				<option value="0">0</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+			</select>
+		</div>
+
+		<div class="animal-card">
+			<img src="images/joan.jpg" alt="Joan the dog">
+			<h3>Joan</h3>
+			<label for="treat5">Treats:</label>
+			<select id="treat5" class="treat-select">
+				<option value="0">0</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+			</select>
+		</div>
+
+		<div class="animal-card">
+			<img src="images/jonathan.jpg" alt="Jonathan the cat">
+			<h3>Jonathan</h3>
+			<label for="treat6">Treats:</label>
+			<select id="treat6" class="treat-select">
+				<option value="0">0</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+			</select>
+		</div>
+
+		<div class="animal-card">
+			<img src="images/robert.jpg" alt="Robert the dog">
+			<h3>Robert</h3>
+			<label for="treat7">Treats:</label>
+			<select id="treat7" class="treat-select">
+				<option value="0">0</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+			</select>
+		</div>
+
+		<div class="animal-card">
+			<img src="images/trevor.jpg" alt="Trevor the dog">
+			<h3>Trevor</h3>
+			<label for="treat8">Treats:</label>
+			<select id="treat8" class="treat-select">
+				<option value="0">0</option>
+				<option value="1">1</option>
+				<option value="2">2</option>
+				<option value="3">3</option>
+				<option value="4">4</option>
+				<option value="5">5</option>
+			</select>
+		</div>
+
+	</div>
+
+	<div id="orderSummary" aria-live="polite">
+		<h2>Order Summary</h2>
+		<p>Total Treats: <span id="totalTreats">0</span></p>
+		<p>Subtotal: $<span id="subtotal">0.00</span></p>
+		<p>Discount (15%): -$<span id="discount">0.00</span></p>
+		<p>Tax (10%): $<span id="tax">0.00</span></p>
+		<p class="total-line">Total: $<span id="total">0.00</span></p>
+		<p id="discountMessage">Add more than 5 treats to get 15% off!</p>
+
+		<button type="submit" class="order-button">Place Order</button>
+		<button type="reset" class="order-button">Clear Order</button>
+	</div>
+
+</form>
+
+<script>
+	
+	const TREAT_PRICE = 5;
+	const TAX_RATE = 0.10;
+	const DISCOUNT_RATE = 0.15;
+
+	const treatSelects = document.querySelectorAll(".treat-select");
+	const summary = document.getElementById("orderSummary");
+
+	function updateOrder() {
+		let totalTreats = 0;
+
+		treatSelects.forEach(function (select) {
+			totalTreats = totalTreats + Number(select.value);
+		});
+
+		let subtotal = totalTreats * TREAT_PRICE;
+		let discount = 0;
+
+		if (totalTreats > 5) {
+			discount = subtotal * DISCOUNT_RATE;
+			document.getElementById("discountMessage").textContent = "You saved 15%!";
+		} else {
+			document.getElementById("discountMessage").textContent = "Add more than 5 treats to get 15% off!";
+		}
+
+		let tax = (subtotal - discount) * TAX_RATE;
+		let total = subtotal - discount + tax;
+
+		document.getElementById("totalTreats").textContent = totalTreats;
+		document.getElementById("subtotal").textContent = subtotal.toFixed(2);
+		document.getElementById("discount").textContent = discount.toFixed(2);
+		document.getElementById("tax").textContent = tax.toFixed(2);
+		document.getElementById("total").textContent = total.toFixed(2);
+
+		summary.classList.remove("flash");
+		void summary.offsetWidth;
+		summary.classList.add("flash");
+	}
+
+	treatSelects.forEach(function (select) {
+		select.addEventListener("change", updateOrder);
+	});
+
+	document.getElementById("orderForm").addEventListener("reset", function () {
+		setTimeout(updateOrder, 0);
+	});
+
+	document.getElementById("orderForm").addEventListener("submit", function (event) {
+		event.preventDefault();
+		const total = document.getElementById("total").textContent;
+		document.getElementById("discountMessage").textContent = "Your order of $" + total + " has been placed.";
+	});
+</script>
+
+
+</body>
+</html>
